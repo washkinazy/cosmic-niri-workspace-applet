@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Niri Workspaces
+Comment=Workspace switcher for niri
+Type=Application
+Exec=niri-workspace-applet
+Icon=preferences-desktop-workspaces
+NoDisplay=true
+Categories=System;
+X-COSMIC-Applet=true

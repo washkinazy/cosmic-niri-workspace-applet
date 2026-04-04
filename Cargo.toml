@@ -1,0 +1,20 @@
+[package]
+name = "niri-workspace-applet"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+
+[dependencies]
+cosmic-applet = { git = "https://github.com/pop-os/libcosmic", package = "libcosmic", default-features = false, features = [
+    "applet",
+    "autosize",
+    "tokio",
+    "wayland",
+    "winit",
+] }
+niri-ipc = "25.11"
+futures = "0.3"
+tokio = { version = "1", features = ["sync", "rt"] }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+serde_json = "1"
