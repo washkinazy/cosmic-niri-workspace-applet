@@ -1,14 +1,21 @@
+use std::time::{Duration, Instant};
+
 use cosmic_applet::applet::cosmic_panel_config::PanelAnchor;
 use cosmic_applet::iced::event;
 use cosmic_applet::iced::mouse::{self, ScrollDelta};
+use cosmic_applet::iced::time;
 use cosmic_applet::iced::widget::{column, row};
+use cosmic_applet::iced::widget::text::LineHeight;
 use cosmic_applet::iced::{Alignment, Event::Mouse, Length, Subscription};
 use cosmic_applet::widget::button;
 use cosmic_applet::widget::container;
 use cosmic_applet::{app, scroll::DiscreteScrollState, Element, Task};
 use niri_ipc::{Action, Request, WorkspaceReferenceArg};
-use crate::config;
+use crate::config::{self, AppConfig, DisplayMode};
+use crate::config_subscription::watch_config;
 use crate::niri_subscription::{niri_workspaces, NiriUpdate};
+
+const REDRAW_BURST: Duration = Duration::from_millis(500);
 
 pub fn run() -> cosmic_applet::iced::Result {
     cosmic_applet::applet::run::<App>(())
@@ -22,16 +29,20 @@ enum Layout {
 
 struct App {
     core: cosmic_applet::app::Core,
+    config: AppConfig,
     workspaces: Vec<niri_ipc::Workspace>,
     layout: Layout,
     scroll: DiscreteScrollState,
+    last_workspace_change: Option<Instant>,
 }
 
 #[derive(Debug, Clone)]
 enum Message {
     NiriUpdate(NiriUpdate),
+    ConfigChanged(AppConfig),
     Activate(u64),
     WheelScrolled(ScrollDelta),
+    RedrawTick,
 }
 
 impl cosmic_applet::Application for App {
@@ -51,9 +62,11 @@ impl cosmic_applet::Application for App {
 
         let app = Self {
             core,
+            config: config::load(),
             workspaces: Vec::new(),
             layout,
             scroll: DiscreteScrollState::default(),
+            last_workspace_change: None,
         };
 
         (app, Task::none())
@@ -73,15 +86,19 @@ impl cosmic_applet::Application for App {
     ) -> app::Task<Self::Message> {
         match message {
             Message::NiriUpdate(NiriUpdate::Workspaces(workspaces)) => {
-                let focused: Vec<_> = workspaces
-                    .iter()
-                    .filter(|w| w.is_focused)
-                    .map(|w| w.idx)
-                    .collect();
-                tracing::info!(
-                    "UI received workspace update (focused: {focused:?})"
-                );
+                self.last_workspace_change = Some(Instant::now());
                 self.workspaces = workspaces;
+            }
+            Message::ConfigChanged(c) => {
+                self.config = c;
+            }
+            Message::RedrawTick => {
+                if self
+                    .last_workspace_change
+                    .is_some_and(|t| t.elapsed() >= REDRAW_BURST)
+                {
+                    self.last_workspace_change = None;
+                }
             }
             Message::Activate(id) => {
                 std::thread::spawn(move || {
@@ -125,13 +142,23 @@ impl cosmic_applet::Application for App {
             .workspaces
             .iter()
             .map(|ws| {
-                let label = ws
-                    .name
-                    .clone()
-                    .unwrap_or_else(|| ws.idx.to_string());
+                let label = match self.config.display_mode {
+                    DisplayMode::Numbers => ws
+                        .name
+                        .clone()
+                        .unwrap_or_else(|| ws.idx.to_string()),
+                    DisplayMode::Glyphs => {
+                        if ws.is_focused {
+                            self.config.glyph_active.clone()
+                        } else {
+                            self.config.glyph_inactive.clone()
+                        }
+                    }
+                };
 
                 let content = container(
-                    cosmic_applet::widget::text::body(label),
+                    cosmic_applet::widget::text::body(label)
+                        .line_height(LineHeight::Relative(1.0)),
                 )
                 .align_x(Alignment::Center)
                 .align_y(Alignment::Center)
@@ -164,15 +191,25 @@ impl cosmic_applet::Application for App {
     }
 
     fn subscription(&self) -> Subscription<Message> {
-        Subscription::batch([
+        let mut subs = vec![
             niri_workspaces().map(Message::NiriUpdate),
+            watch_config().map(Message::ConfigChanged),
             event::listen_with(|e, _, _| match e {
                 Mouse(mouse::Event::WheelScrolled { delta }) => {
                     Some(Message::WheelScrolled(delta))
                 }
                 _ => None,
             }),
-        ])
+        ];
+
+        if self.last_workspace_change.is_some() {
+            subs.push(
+                time::every(Duration::from_millis(16))
+                    .map(|_| Message::RedrawTick),
+            );
+        }
+
+        Subscription::batch(subs)
     }
 
     fn style(&self) -> Option<cosmic_applet::iced::theme::Style> {

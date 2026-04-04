@@ -1,5 +1,4 @@
 use std::thread;
-use std::time::Instant;
 
 use cosmic_applet::iced::{stream, Subscription};
 use futures::channel::mpsc;
@@ -72,8 +71,6 @@ fn blocking_event_loop(
     loop {
         let event =
             read_event().map_err(|e| format!("event read: {e}"))?;
-        let t0 = Instant::now();
-        tracing::info!("niri event received: {event:?}");
         state.apply(event);
 
         let mut workspaces: Vec<Workspace> =
@@ -84,16 +81,6 @@ fn blocking_event_loop(
                 .cmp(&b.output.as_deref())
                 .then(a.idx.cmp(&b.idx))
         });
-
-        let focused: Vec<_> = workspaces
-            .iter()
-            .filter(|w| w.is_focused)
-            .map(|w| w.idx)
-            .collect();
-        tracing::info!(
-            "sending update (focused: {focused:?}) took {:?}",
-            t0.elapsed()
-        );
 
         if tx
             .unbounded_send(NiriUpdate::Workspaces(workspaces))
