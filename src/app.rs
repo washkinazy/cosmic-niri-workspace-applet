@@ -73,6 +73,14 @@ impl cosmic_applet::Application for App {
     ) -> app::Task<Self::Message> {
         match message {
             Message::NiriUpdate(NiriUpdate::Workspaces(workspaces)) => {
+                let focused: Vec<_> = workspaces
+                    .iter()
+                    .filter(|w| w.is_focused)
+                    .map(|w| w.idx)
+                    .collect();
+                tracing::info!(
+                    "UI received workspace update (focused: {focused:?})"
+                );
                 self.workspaces = workspaces;
             }
             Message::Activate(id) => {

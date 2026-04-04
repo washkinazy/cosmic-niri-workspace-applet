@@ -14,7 +14,6 @@ cosmic-applet = { git = "https://github.com/pop-os/libcosmic", package = "libcos
 ] }
 niri-ipc = "25.11"
 futures = "0.3"
-tokio = { version = "1", features = ["sync", "rt"] }
 tracing = "0.1"
 tracing-subscriber = "0.3"
 serde_json = "1"
