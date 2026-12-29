@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.5](https://github.com/washkinazy/cosmic-niri-workspace-applet/compare/v0.2.4...v0.2.5) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** bump wasip2 from 1.0.2+wasi-0.2.9 to 1.0.4+wasi-0.2.12 ([#8](https://github.com/washkinazy/cosmic-niri-workspace-applet/issues/8)) ([dc60add](https://github.com/washkinazy/cosmic-niri-workspace-applet/commit/dc60addf2dd10cc5dcb565c347e7f2c1afde6a52))
+
 ## [0.2.4](https://github.com/washkinazy/cosmic-niri-workspace-applet/compare/v0.2.3...v0.2.4) (2026-12-29)
 
 
