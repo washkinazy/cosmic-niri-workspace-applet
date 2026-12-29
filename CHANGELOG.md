@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.6](https://github.com/washkinazy/cosmic-niri-workspace-applet/compare/v0.2.5...v0.2.6) (2026-12-29)
+
+
+### Bug Fixes
+
+* build and install the workspace applet for the current user ([#12](https://github.com/washkinazy/cosmic-niri-workspace-applet/issues/12)) ([282e462](https://github.com/washkinazy/cosmic-niri-workspace-applet/commit/282e46270fc65495d249331121367bf953739e0d))
+
 ## [0.2.5](https://github.com/washkinazy/cosmic-niri-workspace-applet/compare/v0.2.4...v0.2.5) (2026-12-29)
 
 
