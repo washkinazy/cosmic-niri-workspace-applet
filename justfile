@@ -27,16 +27,6 @@ uninstall rootdir="" prefix="/usr/local":
 uninstall-user:
     rm -fv -- "$HOME/.local/bin/{{name}}" "${XDG_DATA_HOME:-$HOME/.local/share}/applications/{{appid}}.desktop"
 
-# Prepare the versions in Cargo.toml, Cargo.lock, and the RPM spec from the PR title.
-prepare-pr title:
-    git fetch origin main
-    python3 scripts/version.py prepare -- "$1"
-
-# Prepare an explicitly requested major version.
-version-major:
-    git fetch origin main
-    python3 scripts/version.py major
-
 # Fast-forward local main and fetch published tags.
 sync-main:
     git switch main
