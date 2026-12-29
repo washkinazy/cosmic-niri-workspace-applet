@@ -1,20 +1,28 @@
+set positional-arguments
+set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
+
 name := "niri-workspace-applet"
 appid := "dev.washkinazy.NiriWorkspaceApplet"
-prefix := "/usr/local"
 
 build:
-    cargo build --release
+    cargo build --release --locked
 
-install:
-    install -Dm0755 target/release/{{name}} {{prefix}}/bin/{{name}}
-    install -Dm0644 data/{{appid}}.desktop {{prefix}}/share/applications/{{appid}}.desktop
+check:
+    cargo test --locked
+    desktop-file-validate data/{{appid}}.desktop
 
-uninstall:
-    rm -f {{prefix}}/bin/{{name}}
-    rm -f {{prefix}}/share/applications/{{appid}}.desktop
+# Install a prebuilt release for all users, or stage it under rootdir.
+install rootdir="" prefix="/usr/local":
+    install -Dvm0755 "${CARGO_TARGET_DIR:-target}/release/{{name}}" "$1${2%/}/bin/{{name}}"
+    install -Dvm0644 data/{{appid}}.desktop "$1${2%/}/share/applications/{{appid}}.desktop"
 
-run:
-    cargo run
+# Install for the current user without sudo.
+install-user:
+    install -Dvm0755 "${CARGO_TARGET_DIR:-target}/release/{{name}}" "$HOME/.local/bin/{{name}}"
+    install -Dvm0644 data/{{appid}}.desktop "${XDG_DATA_HOME:-$HOME/.local/share}/applications/{{appid}}.desktop"
 
-clean:
-    cargo clean
+uninstall rootdir="" prefix="/usr/local":
+    rm -fv -- "$1${2%/}/bin/{{name}}" "$1${2%/}/share/applications/{{appid}}.desktop"
+
+uninstall-user:
+    rm -fv -- "$HOME/.local/bin/{{name}}" "${XDG_DATA_HOME:-$HOME/.local/share}/applications/{{appid}}.desktop"

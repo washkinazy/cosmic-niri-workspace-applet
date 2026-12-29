@@ -1,10 +1,11 @@
 [Desktop Entry]
 Name=Niri Workspaces
-Comment=Workspace switcher for niri
+Comment=Switch between Niri workspaces on the COSMIC panel
 Type=Application
 Exec=niri-workspace-applet
 Icon=preferences-desktop-workspaces
+Terminal=false
 NoDisplay=true
-Categories=COSMIC;
+Categories=Utility;
+Keywords=COSMIC;Applet;Workspace;Niri;
 X-CosmicApplet=true
-X-HostWaylandDisplay=true

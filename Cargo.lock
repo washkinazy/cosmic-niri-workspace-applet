@@ -3035,7 +3035,7 @@ dependencies = [
 
 [[package]]
 name = "niri-workspace-applet"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "dirs",
  "futures",
@@ -3043,6 +3043,8 @@ dependencies = [
  "niri-ipc",
  "notify 7.0.0",
  "serde",
+ "serde_json",
+ "tokio",
  "toml 0.8.23",
  "tracing",
  "tracing-subscriber",

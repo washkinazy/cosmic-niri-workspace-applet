@@ -1,36 +1,54 @@
-# niri-workspace-applet
+# Niri Workspaces for COSMIC
 
-A COSMIC panel applet that displays [niri](https://github.com/YaLTeR/niri) workspaces. Works like the native COSMIC workspace applet but uses niri's IPC protocol instead of the ext-workspace Wayland protocol.
+A native COSMIC panel applet for **Cosmic Niri Session**. It displays the
+workspaces on each panel's monitor, using names when available on horizontal
+panels and numbers on vertical panels. Click a workspace to focus it or scroll to cycle within
+that monitor. The applet follows Niri's active, focused, and urgent workspace
+state and reconnects if its IPC connection drops.
 
-## Features
+## Build and install
 
-- Shows workspace buttons on the COSMIC panel (horizontal or vertical layout based on panel position)
-- Click to switch workspaces
-- Scroll wheel to cycle through workspaces (with wrap-around)
-- Visual indicators for focused, active, and urgent workspaces
-- Live updates via niri's event stream
+On Fedora, install Rust and the Wayland build dependencies.
 
-## Building
-
-```bash
-cargo build --release
+```sh
+sudo dnf install cargo rust libxkbcommon-devel wayland-devel desktop-file-utils just
+just build
+just install-user
 ```
 
-## Running
+The user install puts the binary in `~/.local/bin` and registers
+`dev.washkinazy.NiriWorkspaceApplet.desktop` under
+`${XDG_DATA_HOME:-$HOME/.local/share}/applications`. Make sure
+`~/.local/bin` is on the COSMIC login session's `PATH`. For a system install,
+build as your user and then run `sudo just install`.
 
-The applet requires a running niri session (it reads the `NIRI_SOCKET` environment variable to connect).
+COSMIC discovers applets through the `X-CosmicApplet=true` key in their
+desktop entries. In **COSMIC Settings → Desktop → Panel → Configure panel
+applets → Add applet**, select **Niri Workspaces**. The panel launches the
+applet over its own Wayland connection. If you reinstall while the applet is
+running, remove and re-add it to start the new binary.
+[System76 applet guide](https://orbit.system76.com/develop/applet/)
 
-```bash
-cargo run
+The applet reads `NIRI_SOCKET` from its environment. Cosmic Niri Session
+passes it to the panel during startup. The dash placeholder means the
+applet has no workspace data for the current session.
+
+Run `just check` to test workspace selection and validate the desktop entry.
+Use `just uninstall-user` for a user install or `sudo just uninstall` for a
+system install.
+
+## Optional glyph mode
+
+To display glyphs instead of names and numbers, add this to
+`~/.config/niri-workspace-applet/config.toml` (under `XDG_CONFIG_HOME` if set).
+The applet reloads changes while running.
+
+```toml
+display_mode = "glyphs"
+glyph_active = "●"
+glyph_inactive = "○"
 ```
-
-To use as a panel applet, register it with the COSMIC panel using the APP ID `dev.washkinazy.NiriWorkspaceApplet`.
-
-## Dependencies
-
-- [libcosmic](https://github.com/pop-os/libcosmic) - COSMIC desktop toolkit
-- [niri-ipc](https://docs.rs/niri-ipc) - niri compositor IPC types and socket client
 
 ## License
 
-GPL-3.0-only
+GPL-3.0-only.
