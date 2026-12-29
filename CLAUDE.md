@@ -1,7 +1,7 @@
 # Working on Niri Workspaces for COSMIC
 
 Use `just check` to run the Rust tests and validate the applet's desktop
-entry. Build with `just build`, install with `just install-user`, and
+entry. Build and install with `just install`, then
 add **Niri Workspaces** in COSMIC Settings. See [README.md](README.md).
 
 - `src/app.rs` renders and switches workspaces on the panel's monitor.

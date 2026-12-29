@@ -18,10 +18,9 @@ sudo dnf copr enable washkinazy/cosmic-niri-session
 sudo dnf install cosmic-niri-workspace-applet
 ```
 
-If you previously installed the applet with `just install-user`, run
-`just uninstall-user` from the checkout after installing the RPM so the panel
-uses the packaged copy. To remove the RPM, run
-`sudo dnf remove cosmic-niri-workspace-applet`.
+If you have a development copy installed, run `just uninstall` from the
+checkout after installing the RPM so the panel uses the packaged copy. Remove
+the RPM with `sudo dnf remove cosmic-niri-workspace-applet`.
 
 ### From source
 
@@ -29,15 +28,14 @@ On Fedora, install Rust and the Wayland build dependencies.
 
 ```sh
 sudo dnf install cargo rust libxkbcommon-devel wayland-devel desktop-file-utils just
-just build
-just install-user
+just install
 ```
 
-The user install puts the binary in `~/.local/bin` and registers
+`just install` builds a release for development, puts the binary in
+`~/.local/bin`, and registers
 `dev.washkinazy.NiriWorkspaceApplet.desktop` under
 `${XDG_DATA_HOME:-$HOME/.local/share}/applications`. Make sure
-`~/.local/bin` is on the COSMIC login session's `PATH`. For a system install,
-build as your user and then run `sudo just install`.
+`~/.local/bin` is on the COSMIC login session's `PATH`.
 
 COSMIC discovers applets through the `X-CosmicApplet=true` key in their
 desktop entries. In **COSMIC Settings → Desktop → Panel → Configure panel
@@ -51,8 +49,7 @@ passes it to the panel during startup. The dash placeholder means the
 applet has no workspace data for the current session.
 
 Run `just check` to test workspace selection and validate the desktop entry.
-Use `just uninstall-user` for a user install or `sudo just uninstall` for a
-system install.
+Use `just uninstall` to remove the development copy.
 
 For local RPM builds and the release workflow, see
 [CONTRIBUTING.md](CONTRIBUTING.md).

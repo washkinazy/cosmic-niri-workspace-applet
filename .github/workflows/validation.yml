@@ -7,6 +7,10 @@ on:
   workflow_dispatch:
   merge_group:
 
+concurrency:
+  group: rpm-validation-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -36,5 +40,25 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/release-tools" --ignore-scripts --no-audit --no-fund release-please@17.6.0 ajv@8.17.1
           NODE_PATH="$RUNNER_TEMP/release-tools/node_modules" node scripts/test-release.cjs
 
-      - name: Build and validate binary and source RPMs
-        run: just rpm "$RUNNER_TEMP/workspace-applet-rpm"
+      - name: Validate Fedora packaging
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          GENERATED_RELEASE: >-
+            ${{ github.event_name == 'pull_request' &&
+                github.event.pull_request.user.id == github.event.repository.owner.id &&
+                github.event.pull_request.head.repo.id == github.event.repository.id &&
+                github.head_ref == 'release-please--branches--main' }}
+        shell: bash
+        run: |
+          output="$RUNNER_TEMP/workspace-applet-rpm"
+          if [[ "$GENERATED_RELEASE" == true ]]; then
+            export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory
+            export GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
+            if git diff --quiet "$PR_BASE" HEAD -- scripts/release-only.py &&
+               python3 scripts/release-only.py "$PR_BASE" HEAD; then
+              printf '%s\n' 'Version metadata only. Building the source RPM.'
+              just srpm "$output"
+              exit 0
+            fi
+          fi
+          just rpm "$output" --define 'debug_package %{nil}'
