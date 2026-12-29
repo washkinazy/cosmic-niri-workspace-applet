@@ -4,6 +4,7 @@
 import json
 import re
 import subprocess
+import sys
 import tomllib
 
 
@@ -58,3 +59,7 @@ def release_only(base, head):
         if normalized(path, before) != normalized(path, after):
             return False
     return True
+
+
+if __name__ == "__main__":
+    sys.exit(0 if release_only(sys.argv[1], sys.argv[2]) else 1)

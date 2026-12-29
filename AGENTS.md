@@ -30,3 +30,7 @@ are part of existing COSMIC panel configurations.
   Keep COPR credentials in the `COPR_CONFIG` Actions secret. The COPR job
   submits a source RPM from a published tag on `main`.
 - See [CONTRIBUTING.md](CONTRIBUTING.md) for versioning and retry instructions.
+
+RPM validation builds and tests the binary package for source changes. A
+verified version-only Release Please PR builds the source RPM and checks
+that release metadata agrees. COPR builds the published binary packages.

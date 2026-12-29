@@ -7,6 +7,7 @@ case "$mode" in
     *) printf 'Choose -ba for source and binary RPMs or -bs for a source RPM\n' >&2; exit 2 ;;
 esac
 topdir=$(realpath -m -- "$2")
+shift 2
 name=cosmic-niri-workspace-applet
 version=$(python3 scripts/version.py check --number)
 archive="$name-$version"
@@ -24,4 +25,4 @@ tar -C "$workdir" -czf "$topdir/SOURCES/$archive.tar.gz" "$archive"
     tar --zstd -cf "$topdir/SOURCES/$archive-vendor.tar.zst" .cargo vendor
 )
 
-rpmbuild "$mode" --define "_topdir $topdir" --define "_tmppath $topdir/tmp" "packaging/$name.spec"
+rpmbuild "$mode" --define "_topdir $topdir" --define "_tmppath $topdir/tmp" "$@" "packaging/$name.spec"

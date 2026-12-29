@@ -29,8 +29,8 @@ sync-main:
     git pull --ff-only --tags origin main
 
 # Build a source RPM and validate the binary RPM with vendored dependencies.
-rpm output:
-    bash packaging/build-rpm.sh -ba "$1"
+rpm output *flags:
+    bash packaging/build-rpm.sh -ba "$@"
 
 # Build the self-contained source RPM for COPR.
 srpm output:
