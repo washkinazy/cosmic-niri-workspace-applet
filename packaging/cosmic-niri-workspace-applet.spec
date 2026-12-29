@@ -1,5 +1,7 @@
 Name:           cosmic-niri-workspace-applet
+# x-release-please-start-version
 Version:        0.2.1
+# x-release-please-end
 Release:        1%{?dist}
 Summary:        Niri workspace switcher for the COSMIC panel
 # The applet is GPL-3.0-only. The remaining terms cover bundled Rust code.
