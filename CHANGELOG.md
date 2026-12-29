@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.4](https://github.com/washkinazy/cosmic-niri-workspace-applet/compare/v0.2.3...v0.2.4) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** bump sctk-adwaita from 0.11.0 to 0.11.1 ([#9](https://github.com/washkinazy/cosmic-niri-workspace-applet/issues/9)) ([37e6321](https://github.com/washkinazy/cosmic-niri-workspace-applet/commit/37e6321fe0671423f21e4e968d726613ef293e1b))
+
 ## [0.2.3](https://github.com/washkinazy/cosmic-niri-workspace-applet/compare/v0.2.2...v0.2.3) (2026-12-29)
 
 
