@@ -1,7 +1,7 @@
 # Working on COSMIC Niri Workspace Applet
 
-Build the applet with `just build` and check it with `just check`. Use
-`just install-user` for a source install. The applet ID and executable name
+Use `just check` for validation and `just install` to build and install a
+development copy for the current user. The applet ID and executable name
 are part of existing COSMIC panel configurations.
 
 ## Branch and review workflow
