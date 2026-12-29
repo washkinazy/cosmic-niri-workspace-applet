@@ -14,7 +14,7 @@ After merging, run `just sync-main`.
 
 ## Fedora builds
 
-A validated merge to `main` publishes a version tag and GitHub release.
+Merging the generated release PR publishes a version tag and GitHub release.
 The COPR job vendors the locked Rust dependencies and submits a self-contained
 source RPM. COPR builds it offline for Fedora 44, Fedora 45, and Rawhide on
 x86_64 in the same project as the session package.
