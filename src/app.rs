@@ -1,5 +1,6 @@
 use cosmic_applet::iced::event;
 use cosmic_applet::iced::mouse::{self, ScrollDelta};
+use cosmic_applet::iced::widget::text::{LineHeight, Wrapping};
 use cosmic_applet::iced::widget::{column, row};
 use cosmic_applet::iced::{Alignment, Event::Mouse, Length, Subscription};
 use cosmic_applet::widget::{button, container, text};
@@ -122,18 +123,18 @@ impl cosmic_applet::Application for App {
                     DisplayMode::Glyphs => self.config.glyph_inactive.clone(),
                 };
 
-                let label = text::body(label)
-                    .wrapping(cosmic_applet::iced::widget::text::Wrapping::None);
                 let label_width = if panel.is_horizontal() {
                     Length::Shrink
                 } else {
                     Length::Fixed(width.into())
                 };
-                let label = container(label)
-                    .align_x(Alignment::Center)
-                    .align_y(Alignment::Center)
+                // Body text defaults to a 21 px line, taller than an XS panel label.
+                let label = text::body(label)
+                    .line_height(LineHeight::Relative(1.0))
+                    .wrapping(Wrapping::None)
                     .width(label_width)
-                    .height(height);
+                    .height(height)
+                    .center();
                 let style = if ws.is_urgent {
                     cosmic_applet::theme::Button::Destructive
                 } else if ws.is_focused {
@@ -163,7 +164,9 @@ impl cosmic_applet::Application for App {
             }
         };
 
-        panel.autosize_window(content).into()
+        // Keep the first and last buttons clear of the panel edges at zero spacing.
+        let padding = if panel.is_horizontal() { [0, 14] } else { [4, 0] };
+        panel.autosize_window(container(content).padding(padding)).into()
     }
 
     fn subscription(&self) -> Subscription<Message> {

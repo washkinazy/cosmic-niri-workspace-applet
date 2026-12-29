@@ -8,6 +8,23 @@ state and reconnects if its IPC connection drops.
 
 ## Build and install
 
+### Fedora RPM
+
+On Fedora 44, Fedora 45, or Rawhide, enable the session's COPR and install the
+workspace applet as a separate package.
+
+```sh
+sudo dnf copr enable washkinazy/cosmic-niri-session
+sudo dnf install cosmic-niri-workspace-applet
+```
+
+If you previously installed the applet with `just install-user`, run
+`just uninstall-user` from the checkout after installing the RPM so the panel
+uses the packaged copy. To remove the RPM, run
+`sudo dnf remove cosmic-niri-workspace-applet`.
+
+### From source
+
 On Fedora, install Rust and the Wayland build dependencies.
 
 ```sh
@@ -36,6 +53,9 @@ applet has no workspace data for the current session.
 Run `just check` to test workspace selection and validate the desktop entry.
 Use `just uninstall-user` for a user install or `sudo just uninstall` for a
 system install.
+
+For local RPM builds and the release workflow, see
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Optional glyph mode
 
