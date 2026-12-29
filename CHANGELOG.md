@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.3](https://github.com/washkinazy/cosmic-niri-workspace-applet/compare/v0.2.2...v0.2.3) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** bump xml-rs from 0.8.28 to 0.8.29 ([#10](https://github.com/washkinazy/cosmic-niri-workspace-applet/issues/10)) ([536d4bf](https://github.com/washkinazy/cosmic-niri-workspace-applet/commit/536d4bf62d96da3f38efcb69f79dbf56bc845e92))
+
 ## [0.2.2](https://github.com/washkinazy/cosmic-niri-workspace-applet/compare/v0.2.1...v0.2.2) (2026-12-29)
 
 
