@@ -9,7 +9,14 @@ concurrency:
   group: release-cosmic-niri-workspace-applet
   cancel-in-progress: false
 jobs:
+  changes:
+    uses: ./.github/workflows/classify-markdown.yml
+    with:
+      base: ${{ github.event.before || '' }}
+
   release:
+    needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
     outputs:
       created: ${{ steps.release.outputs.release_created }}

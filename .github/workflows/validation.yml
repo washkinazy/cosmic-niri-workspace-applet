@@ -15,8 +15,15 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    uses: ./.github/workflows/classify-markdown.yml
+    with:
+      base: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || '' }}
+
   rpm:
-    name: RPM validation
+    name: Build and validate RPMs
+    needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
     runs-on: ubuntu-24.04
     container: registry.fedoraproject.org/fedora:45
     timeout-minutes: 20
@@ -62,3 +69,22 @@ jobs:
             fi
           fi
           just rpm "$output" --define 'debug_package %{nil}'
+
+  required:
+    name: RPM validation
+    if: always()
+    needs: [changes, rpm]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require the applicable checks
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          DOCS_ONLY: ${{ needs.changes.outputs.docs_only }}
+          RPM: ${{ needs.rpm.result }}
+        run: |
+          test "$CHANGES" = success
+          if [ "$DOCS_ONLY" = true ]; then
+            test "$RPM" = skipped
+          else
+            test "$RPM" = success
+          fi
