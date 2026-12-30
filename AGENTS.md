@@ -21,6 +21,10 @@ are part of existing COSMIC panel configurations.
    release tag, and COPR submission. Check each chroot before reporting
    an RPM as available.
 
+Markdown-only PRs use a lightweight diff check for auto-merge. Skip local build
+and test commands for these PRs. Markdown-only pushes to main skip Release
+Please and COPR.
+
 ## Packaging
 
 - The applet is an optional RPM in the session's COPR. It keeps the
