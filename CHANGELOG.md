@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.7](https://github.com/washkinazy/cosmic-niri-workspace-applet/compare/v0.2.6...v0.2.7) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** bump the cargo-routine group across 1 directory with 178 updates ([#18](https://github.com/washkinazy/cosmic-niri-workspace-applet/issues/18)) ([04d19ff](https://github.com/washkinazy/cosmic-niri-workspace-applet/commit/04d19ffc7b8051a583ecc92ffc6d6a0532da2967))
+
 ## [0.2.6](https://github.com/washkinazy/cosmic-niri-workspace-applet/compare/v0.2.5...v0.2.6) (2026-12-29)
 
 
